@@ -41,6 +41,8 @@ an illustrative example; click an image to enlarge it.
 3. **Overleaf.** The agent asks you to create a blank Overleaf project and a git token
    (you type the token into git's prompt, never into the chat). Then:
    **Share > `rosario@cs.uw.edu` > Can edit > Share.** The agent prints the direct link.
+   Where to find the git URL and token, with screenshots: Overleaf's
+   [Git integration guide](https://www.overleaf.com/learn/how-to/Git_integration).
 4. **Check it builds:** `cd paper && python3 tools/rsscheck.py` prints `0 FAIL ... OK for seedling`.
 
 ### 1. Seedling: the key ideas, by hand
