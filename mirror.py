@@ -46,7 +46,6 @@ TARGETS = {
         "guide_subs": [
             ("Rosario's or Yousef's OK", "Rosario's OK"),
             ("Rosario and Yousef", "Rosario"),
-            ("private to students and advisors (only this page is public)", "private to the org"),
         ],
     },
 }
