@@ -24,6 +24,8 @@ The steps by hand are in [rss-project-template](https://github.com/StanfordASL-T
 
 Each arrow is a review: work with Rosario and Yousef until they say **pass**, then go to
 the next box. Run `rsscheck` at every stage and fix every `FAIL` before you ask for review.
+The page images below show what the PDF should look like at the end of each stage. They use
+an illustrative example; click an image to enlarge it.
 
 ### 0. Setup (once, about 15 minutes)
 
@@ -36,6 +38,10 @@ the next box. Run `rsscheck` at every stage and fix every `FAIL` before you ask 
 4. **Check it builds:** `cd paper && python3 tools/rsscheck.py` prints `0 FAIL ... OK for seedling`.
 
 ### 1. Seedling: the key ideas, by hand
+
+<p align="center"><a href="stages/1-seedling-page1.png"><img src="stages/1-seedling-page1.png" alt="Seedling draft, page 1: only the key-ideas box of each section, filled in" width="400"></a></p>
+<p align="center"><sub>Seedling, page 1: only the key ideas. The template starts with a prompt and <code>...</code> on every bullet; you replace each <code>...</code> by hand.</sub></p>
+
 
 The paper starts in the seedling stage (`\paperstage{seedling}` in `00_main.tex`).
 The PDF shows only a key-ideas box per section.
@@ -50,6 +56,10 @@ The PDF shows only a key-ideas box per section.
   Changing a key idea after this needs Rosario's or Yousef's OK.
 
 ### 2. Sapling: the sections, fitted to the locked key ideas
+
+<p align="center"><a href="stages/2-sapling-page1.png"><img src="stages/2-sapling-page1.png" alt="Sapling draft, page 1: key ideas above the prose, hero figure top right" width="380"></a> <a href="stages/2-sapling-page2.png"><img src="stages/2-sapling-page2.png" alt="Sapling draft, page 2: system overview figure on top, then the algorithm" width="380"></a></p>
+<p align="center"><sub>Sapling, pages 1 and 2: the prose under each key-ideas box, the hero figure at the top right of page 1, the system overview across the top of page 2, then the algorithm.</sub></p>
+
 
 The PDF now shows each section's key ideas above its prose, so you and your reviewers can
 check one against the other. Every paragraph serves a locked key idea; if it doesn't, cut it.
@@ -74,6 +84,10 @@ memory. RSS desk-rejects papers with made-up citations.
 
 ### 3. Self-review: review your paper like an RSS reviewer
 
+<p align="center"><a href="stages/3-self-review.png"><img src="stages/3-self-review.png" alt="Self-review page: score tables with the chosen row highlighted, and written justifications" width="400"></a></p>
+<p align="center"><sub>The self-review page at the end of the draft PDF: pick a row in each table, then justify it in your own words.</sub></p>
+
+
 The draft PDF ends with the RSS 2027 reviewer form (`11_self_review.tex`). Double-click it
 in the Overleaf PDF to jump to the line you edit.
 
@@ -86,6 +100,10 @@ in the Overleaf PDF to jump to the line you edit.
 5. **Review** until **pass**.
 
 ### 4. Submit (extended abstract: Dec 4, AoE)
+
+<p align="center"><a href="stages/4-submission-page1.png"><img src="stages/4-submission-page1.png" alt="Submission PDF, page 1: key ideas and authors-only pages removed" width="400"></a></p>
+<p align="center"><sub><code>\paperview{submission}</code>: exactly what RSS receives. The key ideas, light-red marks and authors-only pages are gone.</sub></p>
+
 
 Upload the PDF that passed `--submit`, tag the commit (`git tag submitted-abstract`), and
 switch back to `\paperview{draft}`. After RSS sends the Extension Charter (Feb 26), the

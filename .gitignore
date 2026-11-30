@@ -1,0 +1,5 @@
+*.png
+!profile/stages/*.png
+node_modules/
+render.js
+render.sh

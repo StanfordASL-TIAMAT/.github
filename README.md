@@ -2,3 +2,5 @@
 
 `profile/README.md` is the StanfordASL-TIAMAT organization page.
 `profile/workflow.svg` is generated: edit `make_flow.py`, then run `python3 make_flow.py`.
+`profile/stages/*.png` are pages of rss-paper-template built at each stage, with the
+illustrative example from `fill.py` (`build.sh` runs in the `texlive/texlive` image).
