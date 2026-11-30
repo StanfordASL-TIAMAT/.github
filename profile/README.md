@@ -9,11 +9,17 @@ review steps with Rosario and Yousef.
 Paste this to your coding agent (Claude Code, Codex, Cursor, ...):
 
 ```text
-Set up my RSS 2027 project from the StanfordASL-TIAMAT templates. Fetch
-https://raw.githubusercontent.com/StanfordASL-TIAMAT/rss-project-template/main/SETUP.md
-and follow it step by step. Do everything you can yourself; ask me only for what
+Set up my RSS 2027 project from the StanfordASL-TIAMAT templates (private to the lab
+org). Check that the GitHub CLI is installed and logged in (gh auth status); if not,
+ask me to install it or run gh auth login. Then read the setup instructions with
+  gh api repos/StanfordASL-TIAMAT/rss-project-template/contents/SETUP.md -H "Accept: application/vnd.github.raw"
+and follow them step by step. Do everything you can yourself; ask me only for what
 needs my own logins or clicks.
 ```
+
+You need to be a member of the org first: the templates and every project repo are
+private to students and advisors (only this page is public). Install the GitHub CLI
+(https://cli.github.com) and log in with `gh auth login`.
 
 The agent creates your repos and fills in the paper. You do the few clicks it asks for.
 The steps by hand are in [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template).
