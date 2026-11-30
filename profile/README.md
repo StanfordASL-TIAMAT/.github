@@ -1,16 +1,20 @@
-# StanfordASL-TIAMAT
+# TIAMAT
 
 Paper projects for **RSS 2027**. Every project starts from the same templates, so each
 paper has the same layout, the same RSS compliance checker (`rsscheck`), and the same
 review steps with Rosario and Yousef.
+
+**EMBER Center members:** the same process, set up for the EMBER org, is in the
+[EMBER guide](https://github.com/ember-center-berkeley/rss-project-template#quick-start-new-project)
+(visible to EMBER members).
 
 ## Quick start: new project
 
 Paste this to your coding agent (Claude Code, Codex, Cursor, ...):
 
 ```text
-Set up my RSS 2027 project from the StanfordASL-TIAMAT templates (private to the lab
-org). Check that the GitHub CLI is installed and logged in (gh auth status); if not,
+Set up my RSS 2027 project from the lab's RSS templates (private to the lab's
+GitHub org). Check that the GitHub CLI is installed and logged in (gh auth status); if not,
 ask me to install it or run gh auth login. Then read the setup instructions with
   gh api repos/StanfordASL-TIAMAT/rss-project-template/contents/SETUP.md -H "Accept: application/vnd.github.raw"
 and follow them step by step. Do everything you can yourself; ask me only for what
@@ -41,7 +45,7 @@ an illustrative example; click an image to enlarge it.
 
 ### 0. Setup (once, about 15 minutes)
 
-1. **Join the org.** Accept the invitation to `github.com/StanfordASL-TIAMAT` (ask Rosario if you have none).
+1. **Join the org.** Accept the invitation to the lab's GitHub org (ask Rosario if you have none).
 2. **Run the quick start** above. It uses [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) to make
    `rss27-<project>` (paper, ideas, experiments, artifacts) and `rss27-<project>-code`.
 3. **Overleaf.** The agent asks you to create a blank Overleaf project and a git token

@@ -46,7 +46,7 @@
 <rect x="140" y="46" width="680" height="68" rx="10" class="box"/>
 <rect x="140" y="46" width="7" height="68" rx="3" fill="#8b949e"/>
 <text x="162" y="73" class="title" text-anchor="start">1  Join the org</text>
-<text x="162" y="95" class="body" text-anchor="start">Accept the invite to github.com/StanfordASL-TIAMAT</text>
+<text x="162" y="95" class="body" text-anchor="start">Accept the invite to the lab&#x27;s GitHub org</text>
 <line x1="480" y1="114" x2="480" y2="134" class="edge" marker-end="url(#a)"/>
 <rect x="140" y="136" width="680" height="68" rx="10" class="box"/>
 <rect x="140" y="136" width="7" height="68" rx="3" fill="#8b949e"/>

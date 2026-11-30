@@ -143,7 +143,7 @@ def mirror_one(target, cfg, name, work, apply):
             (gd / "stages").mkdir(parents=True, exist_ok=True)
             shutil.copy2(png, gd / "stages" / png.name)
     run(["git", "add", "-A"], cwd=dst)
-    leaks = [l for l in run(["git", "grep", "-n", "-I", "--cached", "-E", f"{SOURCE_ORG}|Yousef|advising"],
+    leaks = [l for l in run(["git", "grep", "-n", "-I", "--cached", "-E", "TIAMAT|Stanford|Yousef|advising"],
                             cwd=dst, check=False).stdout.splitlines()]
     if leaks:
         sys.exit(f"mirror: {full} would still mention the source org or its people:\n  " + "\n  ".join(leaks[:10]))

@@ -144,7 +144,7 @@ class Seg:
 s = Seg()
 top, y = 6, 6 + 40
 setup = [
-    ("1  Join the org", [f"Accept the invite to github.com/{ORG}"], None),
+    ("1  Join the org", ["Accept the invite to the lab's GitHub org"], None),
     ("2  Paste the quick-start prompt into your agent",
      ["From rss-project-template: makes rss27-<slug> and its -code repo"], None),
     ("3  Create the Overleaf project and share it",
