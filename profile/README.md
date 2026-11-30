@@ -1,0 +1,103 @@
+# StanfordASL-TIAMAT
+
+Paper projects for **RSS 2027**. Every project starts from the same templates, so each
+paper has the same layout, the same RSS compliance checker (`rsscheck`), and the same
+review steps with Rosario and Yousef.
+
+## Quick start: new project
+
+Paste this to your coding agent (Claude Code, Codex, Cursor, ...):
+
+```text
+Set up my RSS 2027 project from the StanfordASL-TIAMAT templates. Fetch
+https://raw.githubusercontent.com/StanfordASL-TIAMAT/rss-project-template/main/SETUP.md
+and follow it step by step. Do everything you can yourself; ask me only for what
+needs my own logins or clicks.
+```
+
+The agent creates your repos and fills in the paper. You do the few clicks it asks for.
+The steps by hand are in [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template).
+
+## The process
+
+<p align="center"><img src="workflow.svg" alt="Workflow: setup, seedling, sapling, self-review, submit; between stages, work with Rosario and Yousef until pass" width="720"></p>
+
+Each arrow is a review: work with Rosario and Yousef until they say **pass**, then go to
+the next box. Run `rsscheck` at every stage and fix every `FAIL` before you ask for review.
+
+### 0. Setup (once, about 15 minutes)
+
+1. **Join the org.** Accept the invitation to `github.com/StanfordASL-TIAMAT` (ask Rosario if you have none).
+2. **Run the quick start** above. It uses [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) to make
+   `rss27-<project>` (paper, ideas, experiments, artifacts) and `rss27-<project>-code`.
+3. **Overleaf.** The agent asks you to create a blank Overleaf project and a git token
+   (you type the token into git's prompt, never into the chat). Then:
+   **Share > `rosario@cs.uw.edu` > Can edit > Share.** The agent prints the direct link.
+4. **Check it builds:** `cd paper && python3 tools/rsscheck.py` prints `0 FAIL ... OK for seedling`.
+
+### 1. Seedling: the key ideas, by hand
+
+The paper starts in the seedling stage (`\paperstage{seedling}` in `00_main.tex`).
+The PDF shows only a key-ideas box per section.
+
+- **Type the key ideas yourself.** One sharp claim per bullet, in every section, plus the
+  hypothesis: one testable claim and why it matters to robotics. Agents are told
+  not to write these; ask them to critique instead.
+- `rsscheck`: `0 FAIL`. Warnings about unfilled key ideas are expected until you're done.
+- **Review:** tell Rosario and Yousef it's ready. They comment in Overleaf; answer or fix
+  every comment. Repeat until they say **pass**.
+- **On pass, the key ideas are LOCKED.** Change `\paperstage{seedling}` to `{sapling}`.
+  Changing a key idea after this needs Rosario's or Yousef's OK.
+
+### 2. Sapling: the sections, fitted to the locked key ideas
+
+The PDF now shows each section's key ideas above its prose, so you and your reviewers can
+check one against the other. Every paragraph serves a locked key idea; if it doesn't, cut it.
+The extended abstract is 5 pages of content + 1 page of references.
+
+Three things carry the paper. The template has an example of each:
+
+| | What | Where | Example |
+|---|---|---|---|
+| **Hero figure** | The real robot doing the hero task: striking, sharp, well lit, nothing distracting in the background | Page 1, top of the right column | `figures/fig_robot.tex` |
+| **System overview** | The whole method in one full-width diagram (TikZ) | Top of page 2 | `figures/fig_overview.tex` |
+| **The method** | A clear description: an algorithm, or a flow chart | Method section | `algorithms/alg_sgs.tex` |
+
+Plus at least 15 references, each copied from arXiv, a DOI or the publisher, never from
+memory. RSS desk-rejects papers with made-up citations.
+
+- `rsscheck`: `0 FAIL for sapling`. It checks the hero and overview figure placement, the
+  image resolution, the reference count, anonymity and the page limit.
+- The sapling checklist and hero-figure checklist are on the last page of the draft PDF.
+  Tick them yourself.
+- **Review** until **pass**.
+
+### 3. Self-review: review your paper like an RSS reviewer
+
+The draft PDF ends with the RSS 2027 reviewer form (`11_self_review.tex`). Double-click it
+in the Overleaf PDF to jump to the line you edit.
+
+1. **Score** Value of Hypothesis and Feasibility of Conclusion, 1 to 4, as a skeptical
+   reviewer would. The scores are your judgment: agents don't fill them in.
+2. **Justify** each score in a few sentences where the form prompts you.
+3. **Tick the reviewer checklist** (anonymity, formatting, references) only after checking.
+4. Set `\paperview{submission}` and run `python3 tools/rsscheck.py --submit`:
+   `0 FAIL`, every RSS rule enforced, references verified online.
+5. **Review** until **pass**.
+
+### 4. Submit (extended abstract: Dec 4, AoE)
+
+Upload the PDF that passed `--submit`, tag the commit (`git tag submitted-abstract`), and
+switch back to `\paperview{draft}`. After RSS sends the Extension Charter (Feb 26), the
+paper moves to the branching stage, then evergreen for the final paper.
+
+## Templates
+
+| Repo | What it is |
+|---|---|
+| [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) | Start here. The project repo: paper and code as submodules, ideas, experiments, artifacts. |
+| [rss-paper-template](https://github.com/StanfordASL-TIAMAT/rss-paper-template) | The RSS 2027 paper with life stages, authors-only review pages and `rsscheck`. Copied into your Overleaf project for you. |
+| [rss-code-template](https://github.com/StanfordASL-TIAMAT/rss-code-template) | The code repo. |
+
+Project repos are private and named `rss27-<project>`. Template fixes reach every project
+through `tools/update-from-template.sh`; `rsscheck` tells you when one is available.

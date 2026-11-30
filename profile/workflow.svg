@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1300" viewBox="0 0 720 1300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>
+  .bg { fill: #ffffff; }
+  .box { fill: #f6f8fa; stroke: #d0d7de; }
+  .group { fill: none; stroke: #8b949e; stroke-dasharray: 5 4; }
+  .title { font-size: 15px; font-weight: 600; fill: #1f2328; }
+  .body { font-size: 13px; fill: #59636e; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; }
+  .edge { stroke: #59636e; stroke-width: 1.6; }
+  .pill { fill: #fff8c5; stroke: #d4a72c; }
+  .pilltext { font-size: 12.5px; font-weight: 600; fill: #7d4e00; }
+  .loop { fill: none; stroke: #d4a72c; stroke-width: 1.4; stroke-dasharray: 4 3; }
+  .looptext { font-size: 11.5px; font-style: italic; fill: #9a6700; }
+  .passtext { font-size: 11.5px; font-weight: 600; fill: #1a7f37; }
+  .arrowfill { fill: #59636e; }
+  .chk { fill: #eaeef2; }
+  .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; fill: #1f2328; }
+  .codenote { font-size: 11.5px; fill: #1a7f37; font-weight: 600; }
+  .loopfill { fill: #d4a72c; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #0d1117; }
+    .box { fill: #161b22; stroke: #30363d; }
+    .title { fill: #e6edf3; }
+    .body { fill: #9198a1; }
+    .edge { stroke: #9198a1; }
+    .arrowfill { fill: #9198a1; }
+    .chk { fill: #21262d; }
+    .code { fill: #e6edf3; }
+    .codenote { fill: #3fb950; }
+    .pill { fill: #2e2a16; stroke: #bb8009; }
+    .pilltext { fill: #e3b341; }
+    .looptext { fill: #d29922; }
+    .passtext { fill: #3fb950; }
+  }
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="arrowfill"/></marker>
+  <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="loopfill"/></marker>
+</defs>
+<rect width="100%" height="100%" class="bg" rx="12"/>
+<rect x="120" y="16" width="540" height="378" rx="14" class="group"/>
+<text x="140" y="42" class="tag" fill="#8b949e">SETUP (ONCE, ABOUT 15 MIN)</text>
+<rect x="140" y="56" width="500" height="62" rx="10" class="box"/>
+<rect x="140" y="56" width="7" height="62" rx="3" fill="#8b949e"/>
+<text x="162" y="83" class="title" text-anchor="start">1  Join the org</text>
+<text x="162" y="105" class="body" text-anchor="start">Accept the invite to github.com/StanfordASL-TIAMAT</text>
+<line x1="390" y1="118" x2="390" y2="138" class="edge" marker-end="url(#a)"/>
+<rect x="140" y="140" width="500" height="62" rx="10" class="box"/>
+<rect x="140" y="140" width="7" height="62" rx="3" fill="#8b949e"/>
+<text x="162" y="167" class="title" text-anchor="start">2  Paste the quick-start prompt into your agent</text>
+<text x="162" y="189" class="body" text-anchor="start">From rss-project-template: makes rss27-&lt;slug&gt; and its -code repo</text>
+<line x1="390" y1="202" x2="390" y2="222" class="edge" marker-end="url(#a)"/>
+<rect x="140" y="224" width="500" height="62" rx="10" class="box"/>
+<rect x="140" y="224" width="7" height="62" rx="3" fill="#8b949e"/>
+<text x="162" y="251" class="title" text-anchor="start">3  Create the Overleaf project and share it</text>
+<text x="162" y="273" class="body" text-anchor="start">Blank project + git token; Share &gt; rosario@cs.uw.edu &gt; Can edit</text>
+<line x1="390" y1="286" x2="390" y2="306" class="edge" marker-end="url(#a)"/>
+<rect x="140" y="308" width="500" height="70" rx="10" class="box"/>
+<rect x="140" y="308" width="7" height="70" rx="3" fill="#8b949e"/>
+<text x="162" y="335" class="title" text-anchor="start">4  Check the paper builds</text>
+<rect x="158" y="348" width="464" height="23" rx="5" class="chk"/>
+<text x="168" y="364" class="code" text-anchor="start">$ python3 tools/rsscheck.py</text>
+<text x="612" y="364" class="codenote" text-anchor="end">0 FAIL for seedling</text>
+<line x1="390" y1="394" x2="390" y2="476" class="edge" marker-end="url(#a)"/>
+<rect x="225" y="421" width="330" height="30" rx="15" class="pill"/>
+<text x="390" y="441" class="pilltext" text-anchor="middle">work with Rosario &amp; Yousef until pass</text>
+<path d="M 225 436 H 84 Q 72 436 72 424 V 50 Q 72 38 84 38 H 117" class="loop" marker-end="url(#b)"/>
+<text x="64" y="233" class="looptext" text-anchor="end">revise</text>
+<text x="400" y="468" class="passtext" text-anchor="start">pass</text>
+<rect x="120" y="478" width="540" height="155" rx="10" class="box"/>
+<rect x="120" y="478" width="7" height="155" rx="3" fill="#2da44e"/>
+<text x="142" y="500" class="tag" fill="#2da44e" text-anchor="start">SEEDLING</text>
+<text x="142" y="522" class="title" text-anchor="start">Write the key ideas, by hand</text>
+<text x="142" y="544" class="body" text-anchor="start">One sharp claim per bullet, in every section&#x27;s key-ideas box,</text>
+<text x="142" y="563" class="body" text-anchor="start">plus the hypothesis. No agent writes these for you.</text>
+<text x="142" y="582" class="body" text-anchor="start">On pass: the key ideas are LOCKED.</text>
+<rect x="138" y="592" width="504" height="23" rx="5" class="chk"/>
+<text x="148" y="608" class="code" text-anchor="start">$ python3 tools/rsscheck.py</text>
+<text x="632" y="608" class="codenote" text-anchor="end">0 FAIL; unfilled key ideas warn</text>
+<line x1="390" y1="633" x2="390" y2="715" class="edge" marker-end="url(#a)"/>
+<rect x="225" y="660" width="330" height="30" rx="15" class="pill"/>
+<text x="390" y="680" class="pilltext" text-anchor="middle">work with Rosario &amp; Yousef until pass</text>
+<path d="M 225 675 H 84 Q 72 675 72 663 V 512 Q 72 500 84 500 H 117" class="loop" marker-end="url(#b)"/>
+<text x="64" y="584" class="looptext" text-anchor="end">revise</text>
+<text x="400" y="707" class="passtext" text-anchor="start">pass</text>
+<rect x="120" y="717" width="540" height="174" rx="10" class="box"/>
+<rect x="120" y="717" width="7" height="174" rx="3" fill="#1f883d"/>
+<text x="142" y="739" class="tag" fill="#1f883d" text-anchor="start">SAPLING</text>
+<text x="142" y="761" class="title" text-anchor="start">Write the sections to fit the locked key ideas</text>
+<text x="142" y="783" class="body" text-anchor="start">Every paragraph serves a locked key idea. Plus:</text>
+<text x="142" y="802" class="body" text-anchor="start">hero figure (page 1, top right): the real robot doing the task</text>
+<text x="142" y="821" class="body" text-anchor="start">system overview figure (top of page 2)</text>
+<text x="142" y="840" class="body" text-anchor="start">the method, as an algorithm or a flow chart; 15+ references</text>
+<rect x="138" y="850" width="504" height="23" rx="5" class="chk"/>
+<text x="148" y="866" class="code" text-anchor="start">$ python3 tools/rsscheck.py</text>
+<text x="632" y="866" class="codenote" text-anchor="end">0 FAIL for sapling</text>
+<line x1="390" y1="891" x2="390" y2="973" class="edge" marker-end="url(#a)"/>
+<rect x="225" y="918" width="330" height="30" rx="15" class="pill"/>
+<text x="390" y="938" class="pilltext" text-anchor="middle">work with Rosario &amp; Yousef until pass</text>
+<path d="M 225 933 H 84 Q 72 933 72 921 V 751 Q 72 739 84 739 H 117" class="loop" marker-end="url(#b)"/>
+<text x="64" y="832" class="looptext" text-anchor="end">revise</text>
+<text x="400" y="965" class="passtext" text-anchor="start">pass</text>
+<rect x="120" y="975" width="540" height="155" rx="10" class="box"/>
+<rect x="120" y="975" width="7" height="155" rx="3" fill="#0969da"/>
+<text x="142" y="997" class="tag" fill="#0969da" text-anchor="start">SELF-REVIEW</text>
+<text x="142" y="1019" class="title" text-anchor="start">Review your own paper like an RSS reviewer</text>
+<text x="142" y="1041" class="body" text-anchor="start">Score Value of Hypothesis and Feasibility of Conclusion (1-4),</text>
+<text x="142" y="1060" class="body" text-anchor="start">justify each, tick the checklists yourself,</text>
+<text x="142" y="1079" class="body" text-anchor="start">and switch to \paperview{submission}.</text>
+<rect x="138" y="1089" width="504" height="23" rx="5" class="chk"/>
+<text x="148" y="1105" class="code" text-anchor="start">$ python3 tools/rsscheck.py --submit</text>
+<text x="632" y="1105" class="codenote" text-anchor="end">0 FAIL: every RSS rule</text>
+<line x1="390" y1="1130" x2="390" y2="1212" class="edge" marker-end="url(#a)"/>
+<rect x="225" y="1157" width="330" height="30" rx="15" class="pill"/>
+<text x="390" y="1177" class="pilltext" text-anchor="middle">work with Rosario &amp; Yousef until pass</text>
+<path d="M 225 1172 H 84 Q 72 1172 72 1160 V 1009 Q 72 997 84 997 H 117" class="loop" marker-end="url(#b)"/>
+<text x="64" y="1081" class="looptext" text-anchor="end">revise</text>
+<text x="400" y="1204" class="passtext" text-anchor="start">pass</text>
+<rect x="120" y="1214" width="540" height="74" rx="10" class="box"/>
+<rect x="120" y="1214" width="7" height="74" rx="3" fill="#cf222e"/>
+<text x="142" y="1236" class="tag" fill="#cf222e" text-anchor="start">SUBMIT</text>
+<text x="142" y="1258" class="title" text-anchor="start">Extended abstract to RSS 2027 (Dec 4, AoE)</text>
+<text x="142" y="1278" class="body" text-anchor="start">Upload the PDF that passed --submit; tag the commit; back to draft</text>
+</svg>
