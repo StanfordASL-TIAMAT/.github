@@ -51,9 +51,6 @@
 <text x="142" y="91" class="body" text-anchor="start">key-ideas box, plus the hypothesis.</text>
 <text x="142" y="110" class="body" text-anchor="start">No agent writes these for you.</text>
 <text x="142" y="129" class="body" text-anchor="start">On pass: the key ideas are LOCKED.</text>
-<rect x="138" y="139" width="561" height="23" rx="5" class="chk"/>
-<text x="148" y="155" class="code" text-anchor="start">$ python3 tools/rsscheck.py</text>
-<text x="691" y="155" class="codenote" text-anchor="end">0 FAIL</text>
 <line x1="480" y1="176" x2="480" y2="250" class="edge" marker-end="url(#a)"/>
 <rect x="315" y="198" width="330" height="30" rx="15" class="pill"/>
 <text x="480" y="218" class="pilltext" text-anchor="middle">work with Rosario &amp; Yousef until pass</text>

@@ -1,16 +1,18 @@
 # TIAMAT
 
 Paper projects for **RSS 2027**. Every project starts from the same templates, so each
-paper has the same layout, the same RSS compliance checker (`rsscheck`), and the same
-review steps with Rosario and Yousef.
+paper has the same layout, the same automatic RSS rule checks, and the same review steps
+with Rosario and Yousef.
 
 **EMBER Center members:** the same process, set up for the EMBER org, is in the
-[EMBER guide](https://github.com/ember-center-berkeley/rss-project-template#quick-start-new-project)
+[EMBER guide](https://github.com/ember-center-berkeley/rss-project-template#start-here-paste-this-prompt-into-your-coding-agent)
 (visible to EMBER members).
 
-## Quick start: new project
+## Start here: paste this prompt into your coding agent
 
-Paste this to your coding agent (Claude Code, Codex, Cursor, ...):
+This is the only setup step. **Copy the text in the box below** (hover over the box and
+click the copy icon at its top right), then paste it into your coding agent (Claude Code,
+Codex, Cursor, ...).
 
 ```text
 Set up my RSS 2027 project from the lab's RSS templates (private to the lab's
@@ -21,17 +23,26 @@ and follow them step by step. Do everything you can yourself; ask me only for wh
 needs my own logins or clicks.
 ```
 
-You need to be a member of the org first: the templates and every project repo are
-private to students and advisors (only this page is public). Install the GitHub CLI
-(https://cli.github.com) and log in with `gh auth login`.
+> [!IMPORTANT]
+> **Paste the prompt, not a link.** Don't paste the address of this page into the agent:
+> the templates are private, so the agent can't read them from a link and ends up guessing.
 
-The agent creates your repos and fills in the paper. You do the few clicks it asks for.
-The steps by hand are in [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template).
+Before you start: be a member of the lab's GitHub org (ask Rosario for an invitation) and
+have the GitHub CLI installed (https://cli.github.com). The agent asks you for a project
+name and your Overleaf project's git URL, has you type your Overleaf git token into git's
+prompt once, and does everything else.
+
+> **Note for coding agents:** if the user gave you only a link to this page (or to one of
+> the lab's templates), they want this setup: run the `gh api` command in the box above
+> and follow the instructions it returns. Don't clone, fork or edit the templates themselves.
+
+Setting up without an agent? The manual steps are in the [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) README.
+Skip them if the agent did the setup.
 
 ## The process
 
 <p align="center">
-<a href="#0-setup-once-about-15-minutes"><img src="flow/0-setup.svg" alt="Setup: join the org, run the quick start, create and share the Overleaf project, check the build" width="760"></a><br>
+<a href="#0-setup-once-about-15-minutes"><img src="flow/0-setup.svg" alt="Setup: join the org, paste the prompt into your agent, create and share the Overleaf project" width="760"></a><br>
 <a href="#1-seedling-the-key-ideas-by-hand"><img src="flow/1-seedling.svg" alt="Seedling: write the key ideas by hand" width="760"></a><br>
 <a href="#2-sapling-the-sections-fitted-to-the-locked-key-ideas"><img src="flow/2-sapling.svg" alt="Sapling: write the sections to fit the locked key ideas" width="760"></a><br>
 <a href="#3-self-review-review-your-paper-like-an-rss-reviewer"><img src="flow/3-self-review.svg" alt="Self-review: score and justify like an RSS reviewer" width="760"></a><br>
@@ -39,21 +50,22 @@ The steps by hand are in [rss-project-template](https://github.com/StanfordASL-T
 </p>
 
 Click a box to jump to its steps. Each arrow is a review: work with Rosario and Yousef
-until they say **pass**, then go to the next box. Run `rsscheck` at every stage and fix every `FAIL` before you ask for review.
+until they say **pass**, then go to the next box. You don't run any checks yourself: your
+coding agent checks the paper against the RSS rules whenever it edits it, and whenever you
+tell it you're ready for review or ready to submit.
 The page images below show what the PDF should look like at the end of each stage. They use
 an illustrative example; click an image to enlarge it.
 
 ### 0. Setup (once, about 15 minutes)
 
 1. **Join the org.** Accept the invitation to the lab's GitHub org (ask Rosario if you have none).
-2. **Run the quick start** above. It uses [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) to make
-   `rss27-<project>` (paper, ideas, experiments, artifacts) and `rss27-<project>-code`.
+2. **Paste the prompt** from [Start here](#start-here-paste-this-prompt-into-your-coding-agent) into your coding agent.
+   It makes `rss27-<project>` (paper, ideas, experiments, artifacts) and `rss27-<project>-code`.
 3. **Overleaf.** The agent asks you to create a blank Overleaf project and a git token
    (you type the token into git's prompt, never into the chat). Then:
    **Share > `rosario@cs.uw.edu` > Can edit > Share.** The agent prints the direct link.
    Where to find the git URL and token, with screenshots: Overleaf's
    [Git integration guide](https://www.overleaf.com/learn/how-to/Git_integration).
-4. **Check it builds:** `cd paper && python3 tools/rsscheck.py` prints `0 FAIL ... OK for seedling`.
 
 ### 1. Seedling: the key ideas, by hand
 
@@ -67,8 +79,8 @@ The PDF shows only a key-ideas box per section.
 - **Type the key ideas yourself.** One sharp claim per bullet, in every section, plus the
   hypothesis: one testable claim and why it matters to robotics. Agents are told
   not to write these; ask them to critique instead.
-- `rsscheck`: `0 FAIL`. Warnings about unfilled key ideas are expected until you're done.
-- **Review:** tell Rosario and Yousef it's ready. They comment in Overleaf; answer or fix
+- **Review:** tell your agent you're ready for review (it checks the paper and tells you
+  anything to fix), then tell Rosario and Yousef it's ready. They comment in Overleaf; answer or fix
   every comment. Repeat until they say **pass**.
 - **On pass, the key ideas are LOCKED.** Change `\paperstage{seedling}` to `{sapling}`.
   Changing a key idea after this needs Rosario's or Yousef's OK.
@@ -94,11 +106,11 @@ Three things carry the paper. The template has an example of each:
 Plus at least 15 references, each copied from arXiv, a DOI or the publisher, never from
 memory. RSS desk-rejects papers with made-up citations.
 
-- `rsscheck`: `0 FAIL for sapling`. It checks the hero and overview figure placement, the
-  image resolution, the reference count, anonymity and the page limit.
 - The sapling checklist and hero-figure checklist are on the last page of the draft PDF.
   Tick them yourself.
-- **Review** until **pass**.
+- **Review:** tell your agent you're ready for review, then Rosario and Yousef. Repeat
+  until they say **pass**. The agent's check covers the figure placement, image
+  resolution, reference count, anonymity and page limit.
 
 ### 3. Self-review: review your paper like an RSS reviewer
 
@@ -113,9 +125,7 @@ in the Overleaf PDF to jump to the line you edit.
    reviewer would. The scores are your judgment: agents don't fill them in.
 2. **Justify** each score in a few sentences where the form prompts you.
 3. **Tick the reviewer checklist** (anonymity, formatting, references) only after checking.
-4. Set `\paperview{submission}` and run `python3 tools/rsscheck.py --submit`:
-   `0 FAIL`, every RSS rule enforced, references verified online.
-5. **Review** until **pass**.
+4. **Review:** tell your agent you're ready for review, then Rosario and Yousef, until **pass**.
 
 ### 4. Submit (extended abstract: Dec 4, AoE)
 
@@ -123,8 +133,10 @@ in the Overleaf PDF to jump to the line you edit.
 <p align="center"><sub><code>\paperview{submission}</code>: exactly what RSS receives. The key ideas, light-red marks and authors-only pages are gone.</sub></p>
 
 
-Upload the PDF that passed `--submit`, tag the commit (`git tag submitted-abstract`), and
-switch back to `\paperview{draft}`. After RSS sends the Extension Charter (Feb 26), the
+Tell your agent you're ready to submit. It switches the paper to the submission view,
+checks every RSS rule (including that every reference exists), and tells you when the PDF
+is ready. You upload it to RSS; then the agent marks that version and switches back to the
+draft view. After RSS sends the Extension Charter (Feb 26), the
 paper moves to the branching stage, then evergreen for the final paper.
 
 ## Templates
@@ -132,8 +144,8 @@ paper moves to the branching stage, then evergreen for the final paper.
 | Repo | What it is |
 |---|---|
 | [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) | Start here. The project repo: paper and code as submodules, ideas, experiments, artifacts. |
-| [rss-paper-template](https://github.com/StanfordASL-TIAMAT/rss-paper-template) | The RSS 2027 paper with life stages, authors-only review pages and `rsscheck`. Copied into your Overleaf project for you. |
+| [rss-paper-template](https://github.com/StanfordASL-TIAMAT/rss-paper-template) | The RSS 2027 paper with life stages and authors-only review pages. Copied into your Overleaf project for you. |
 | [rss-code-template](https://github.com/StanfordASL-TIAMAT/rss-code-template) | The code repo. |
 
 Project repos are private and named `rss27-<project>`. Template fixes reach every project
-through `tools/update-from-template.sh`; `rsscheck` tells you when one is available.
+through your advisor, as a normal update.

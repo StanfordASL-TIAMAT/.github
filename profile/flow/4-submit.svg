@@ -47,7 +47,7 @@
 <text x="142" y="28" class="tag" text-anchor="start" fill="#cf222e">SUBMIT</text>
 <text x="142" y="50" class="link" text-anchor="start">Extended abstract to RSS 2027 (Dec 4, AoE)</text>
 <text x="699" y="28" class="more" text-anchor="end">click for the steps</text>
-<text x="142" y="72" class="body" text-anchor="start">Upload the PDF that passed --submit.</text>
-<text x="142" y="91" class="body" text-anchor="start">Tag the commit: git tag submitted-abstract.</text>
-<text x="142" y="110" class="body" text-anchor="start">Switch back to \paperview{draft}.</text>
+<text x="142" y="72" class="body" text-anchor="start">Tell your agent you&#x27;re ready to submit: it</text>
+<text x="142" y="91" class="body" text-anchor="start">prepares the PDF and checks every RSS rule.</text>
+<text x="142" y="110" class="body" text-anchor="start">You upload it to RSS.</text>
 </svg>

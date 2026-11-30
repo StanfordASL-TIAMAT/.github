@@ -77,17 +77,20 @@ def text_files(root):
 def guide(target, cfg, work):
     """The org-page guide, rewritten for a template README in the target org."""
     md = (HERE / "profile" / "README.md").read_text()
-    start, end = md.index("## Quick start"), md.index("## Templates")
+    start, end = md.index("## Start here"), md.index("## Templates")
     g = md[start:end]
     for old, new in cfg["guide_subs"]:
         if old not in g:
             sys.exit(f"mirror: guide substitution no longer matches: {old!r}")
         g = g.replace(old, new)
     # in the template's own README, "the steps by hand" are further down, not another repo
-    self_link = f"The steps by hand are in [rss-project-template](https://github.com/{SOURCE_ORG}/rss-project-template)."
+    self_link = (f"Setting up without an agent? The manual steps are in the "
+                 f"[rss-project-template](https://github.com/{SOURCE_ORG}/rss-project-template) README.\n"
+                 "Skip them if the agent did the setup.")
     if self_link not in g:
-        sys.exit("mirror: guide no longer has the 'steps by hand' line")
-    g = g.replace(self_link, "The steps by hand are [below](#start-a-new-project-by-hand-once-5-minutes).")
+        sys.exit("mirror: guide no longer has the 'manual steps' line")
+    g = g.replace(self_link, "Setting up without an agent? See [Setup by hand](#setup-by-hand-skip-this-if-your-agent-did-the-setup)\n"
+                             "below. Skip it if the agent did the setup.")
     g = g.replace(SOURCE_ORG, target)
     g = g.replace('src="flow/', 'src="docs/guide/flow/')
     g = re.sub(r'(src|href)="stages/', r'\1="docs/guide/stages/', g)

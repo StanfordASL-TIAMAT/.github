@@ -145,11 +145,10 @@ s = Seg()
 top, y = 6, 6 + 40
 setup = [
     ("1  Join the org", ["Accept the invite to the lab's GitHub org"], None),
-    ("2  Paste the quick-start prompt into your agent",
-     ["From rss-project-template: makes rss27-<slug> and its -code repo"], None),
+    ("2  Paste the Start-here prompt into your coding agent",
+     ["It creates your project repos and puts the paper into Overleaf"], None),
     ("3  Create the Overleaf project and share it",
      ["Blank project + git token; Share > rosario@cs.uw.edu > Can edit"], None),
-    ("4  Check the paper builds", [], ("python3 tools/rsscheck.py", "0 FAIL for seedling")),
 ]
 for i, (t, ls, chk) in enumerate(setup):
     y += s.node(y, "#8b949e", None, t, ls, x=NX + 20, w=NW - 40, check=chk, link=False)
@@ -169,24 +168,24 @@ stages = [
       "key-ideas box, plus the hypothesis.",
       "No agent writes these for you.",
       "On pass: the key ideas are LOCKED."],
-     ("python3 tools/rsscheck.py", "0 FAIL"), ["1-seedling.jpg"]),
+     None, ["1-seedling.jpg"]),
     ("2-sapling.svg", "#1f883d", "SAPLING", "Write the sections to fit the locked key ideas",
      ["Every paragraph serves a locked key idea. Plus:",
       "hero figure: the real robot doing the task",
       "system overview figure (top of page 2)",
       "the method: an algorithm or a flow chart",
       "15+ references, copied from the source"],
-     ("python3 tools/rsscheck.py", "0 FAIL for sapling"), ["2-sapling-p1.jpg", "2-sapling-p2.jpg"]),
+     None, ["2-sapling-p1.jpg", "2-sapling-p2.jpg"]),
     ("3-self-review.svg", "#0969da", "SELF-REVIEW", "Review your paper like an RSS reviewer",
      ["Score Value of Hypothesis and Feasibility of",
       "Conclusion (1-4) and justify each score.",
-      "Tick the checklists yourself, then switch",
-      "to \\paperview{submission}."],
-     ("python3 tools/rsscheck.py --submit", "0 FAIL: every RSS rule"), ["3-self-review.jpg"]),
+      "Tick the checklists yourself.",
+      "The scores are your judgment, not the agent's."],
+     None, ["3-self-review.jpg"]),
     ("4-submit.svg", "#cf222e", "SUBMIT", "Extended abstract to RSS 2027 (Dec 4, AoE)",
-     ["Upload the PDF that passed --submit.",
-      "Tag the commit: git tag submitted-abstract.",
-      "Switch back to \\paperview{draft}."],
+     ["Tell your agent you're ready to submit: it",
+      "prepares the PDF and checks every RSS rule.",
+      "You upload it to RSS."],
      None, ["4-submission.jpg"]),
 ]
 for i, (name, acc, tag, title, lines, chk, th) in enumerate(stages):

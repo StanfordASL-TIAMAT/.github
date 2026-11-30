@@ -49,11 +49,8 @@
 <text x="699" y="28" class="more" text-anchor="end">click for the steps</text>
 <text x="142" y="72" class="body" text-anchor="start">Score Value of Hypothesis and Feasibility of</text>
 <text x="142" y="91" class="body" text-anchor="start">Conclusion (1-4) and justify each score.</text>
-<text x="142" y="110" class="body" text-anchor="start">Tick the checklists yourself, then switch</text>
-<text x="142" y="129" class="body" text-anchor="start">to \paperview{submission}.</text>
-<rect x="138" y="139" width="561" height="23" rx="5" class="chk"/>
-<text x="148" y="155" class="code" text-anchor="start">$ python3 tools/rsscheck.py --submit</text>
-<text x="691" y="155" class="codenote" text-anchor="end">0 FAIL: every RSS rule</text>
+<text x="142" y="110" class="body" text-anchor="start">Tick the checklists yourself.</text>
+<text x="142" y="129" class="body" text-anchor="start">The scores are your judgment, not the agent&#x27;s.</text>
 <line x1="480" y1="176" x2="480" y2="250" class="edge" marker-end="url(#a)"/>
 <rect x="315" y="198" width="330" height="30" rx="15" class="pill"/>
 <text x="480" y="218" class="pilltext" text-anchor="middle">work with Rosario &amp; Yousef until pass</text>
