@@ -3,3 +3,5 @@
 node_modules/
 render.js
 render.sh
+prev/
+render2.js

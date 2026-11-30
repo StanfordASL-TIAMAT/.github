@@ -20,10 +20,16 @@ The steps by hand are in [rss-project-template](https://github.com/StanfordASL-T
 
 ## The process
 
-<p align="center"><img src="workflow.svg" alt="Workflow: setup, seedling, sapling, self-review, submit; between stages, work with Rosario and Yousef until pass" width="720"></p>
+<p align="center">
+<a href="#0-setup-once-about-15-minutes"><img src="flow/0-setup.svg" alt="Setup: join the org, run the quick start, create and share the Overleaf project, check the build" width="760"></a><br>
+<a href="#1-seedling-the-key-ideas-by-hand"><img src="flow/1-seedling.svg" alt="Seedling: write the key ideas by hand" width="760"></a><br>
+<a href="#2-sapling-the-sections-fitted-to-the-locked-key-ideas"><img src="flow/2-sapling.svg" alt="Sapling: write the sections to fit the locked key ideas" width="760"></a><br>
+<a href="#3-self-review-review-your-paper-like-an-rss-reviewer"><img src="flow/3-self-review.svg" alt="Self-review: score and justify like an RSS reviewer" width="760"></a><br>
+<a href="#4-submit-extended-abstract-dec-4-aoe"><img src="flow/4-submit.svg" alt="Submit the extended abstract" width="760"></a>
+</p>
 
-Each arrow is a review: work with Rosario and Yousef until they say **pass**, then go to
-the next box. Run `rsscheck` at every stage and fix every `FAIL` before you ask for review.
+Click a box to jump to its steps. Each arrow is a review: work with Rosario and Yousef
+until they say **pass**, then go to the next box. Run `rsscheck` at every stage and fix every `FAIL` before you ask for review.
 The page images below show what the PDF should look like at the end of each stage. They use
 an illustrative example; click an image to enlarge it.
 
