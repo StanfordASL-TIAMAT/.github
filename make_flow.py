@@ -8,6 +8,7 @@ build.sh) are embedded as data URIs, because GitHub doesn't load external images
 inside an SVG.
 """
 import base64
+import os
 from html import escape
 from pathlib import Path
 
@@ -18,7 +19,10 @@ THUMBS = PROFILE / "stages" / "thumbs"
 W = 880
 NX, NW = 120, 720            # stage box
 CX = NX + NW // 2            # arrow column
-REVIEW = "work with Rosario & Yousef until pass"
+# Per-org settings (the EMBER mirror overrides them; see mirror.py).
+ORG = os.environ.get("FLOW_ORG", "StanfordASL-TIAMAT")
+REVIEW = f"work with {os.environ.get('FLOW_REVIEWERS', 'Rosario & Yousef')} until pass"
+OUT = Path(os.environ.get("FLOW_OUT", PROFILE / "flow"))
 PAGE = 11 / 8.5              # page aspect (h / w)
 
 STYLE = '''<style>
@@ -132,15 +136,15 @@ class Seg:
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h}" viewBox="0 0 {W} {h}" '
                f'font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Helvetica, Arial, sans-serif">\n'
                f'{STYLE}\n' + "\n".join(self.out) + "\n</svg>\n")
-        (PROFILE / "flow").mkdir(exist_ok=True)
-        (PROFILE / "flow" / name).write_text(svg)
+        OUT.mkdir(parents=True, exist_ok=True)
+        (OUT / name).write_text(svg)
 
 
 # ---- 0. setup -----------------------------------------------------------------
 s = Seg()
 top, y = 6, 6 + 40
 setup = [
-    ("1  Join the org", ["Accept the invite to github.com/StanfordASL-TIAMAT"], None),
+    ("1  Join the org", [f"Accept the invite to github.com/{ORG}"], None),
     ("2  Paste the quick-start prompt into your agent",
      ["From rss-project-template: makes rss27-<slug> and its -code repo"], None),
     ("3  Create the Overleaf project and share it",
@@ -194,4 +198,4 @@ for i, (name, acc, tag, title, lines, chk, th) in enumerate(stages):
     else:
         y += 8
     s.save(name, y)
-print("wrote", ", ".join(sorted(p.name for p in (PROFILE / "flow").glob("*.svg"))))
+print("wrote", OUT)
