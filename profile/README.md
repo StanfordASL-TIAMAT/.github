@@ -1,10 +1,4 @@
-# TIAMAT
-
-Paper projects for **RSS 2027**. Every project starts from the same templates, so each
-paper has the same layout, the same automatic RSS rule checks, and the same review steps
-with Rosario and Yousef.
-
-## :rotating_light: START HERE - PASTE PROMPT TO AGENT
+# :rotating_light: START HERE - PASTE PROMPT TO AGENT
 
 This is the only setup step. **Copy the text in the box below** (hover over the box and
 click the copy icon at its top right), then paste it into your coding agent (Claude Code,
