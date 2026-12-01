@@ -79,7 +79,7 @@ def text_files(root):
 def guide(target, cfg, work):
     """The org-page guide, rewritten for a template README in the target org."""
     md = (HERE / "profile" / "README.md").read_text()
-    start, end = md.index("## Start here"), md.index("<!-- end of guide")
+    start, end = md.index("## :rotating_light: START HERE"), md.index("<!-- end of guide")
     g = md[start:end]
     for old, new in cfg["guide_subs"]:
         if old not in g:
@@ -139,9 +139,9 @@ def mirror_one(target, cfg, name, work, apply):
     if name == "rss-project-template":
         g = guide(target, cfg, work)
         readme = (dst / "README.md").read_text()
-        # keep the template's title, put the guide first, then its Extra Info dropdown
+        # the guide (its START HERE heading is the title), then the Extra Info dropdown
         body = readme[readme.index("<details>\n<summary><b>Extra Info</b></summary>"):]
-        (dst / "README.md").write_text(f"# rss-project-template\n\n{g}{body}")
+        (dst / "README.md").write_text(g.replace("## :rotating_light:", "# :rotating_light:", 1) + body)
         gd = dst / "docs" / "guide"
         shutil.copytree(work / "flow", gd / "flow", dirs_exist_ok=True)
         for png in (HERE / "profile" / "stages").glob("*.png"):
