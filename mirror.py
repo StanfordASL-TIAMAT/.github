@@ -79,7 +79,7 @@ def text_files(root):
 def guide(target, cfg, work):
     """The org-page guide, rewritten for a template README in the target org."""
     md = (HERE / "profile" / "README.md").read_text()
-    start, end = md.index("## Start here"), md.index("## Templates")
+    start, end = md.index("## Start here"), md.index("<!-- end of guide")
     g = md[start:end]
     for old, new in cfg["guide_subs"]:
         if old not in g:
@@ -91,8 +91,8 @@ def guide(target, cfg, work):
                  "Skip them if the agent did the setup.")
     if self_link not in g:
         sys.exit("mirror: guide no longer has the 'manual steps' line")
-    g = g.replace(self_link, "Setting up without an agent? See [Setup by hand](#setup-by-hand-skip-this-if-your-agent-did-the-setup)\n"
-                             "below. Skip it if the agent did the setup.")
+    g = g.replace(self_link, "Setting up without an agent? See **Setup by hand** under **Extra Info** at the bottom.\n"
+                             "Skip it if the agent did the setup.")
     g = g.replace(SOURCE_ORG, target)
     g = g.replace('src="flow/', 'src="docs/guide/flow/')
     g = re.sub(r'(src|href)="stages/', r'\1="docs/guide/stages/', g)
@@ -139,9 +139,9 @@ def mirror_one(target, cfg, name, work, apply):
     if name == "rss-project-template":
         g = guide(target, cfg, work)
         readme = (dst / "README.md").read_text()
-        # keep the template's title, put the guide first, drop its own quick-start box
-        body = readme[readme.index("One repo for an RSS 2027 project"):]
-        (dst / "README.md").write_text(f"# rss-project-template\n\n{g}## About this repo\n\n{body}")
+        # keep the template's title, put the guide first, then its Extra Info dropdown
+        body = readme[readme.index("<details>\n<summary><b>Extra Info</b></summary>"):]
+        (dst / "README.md").write_text(f"# rss-project-template\n\n{g}{body}")
         gd = dst / "docs" / "guide"
         shutil.copytree(work / "flow", gd / "flow", dirs_exist_ok=True)
         for png in (HERE / "profile" / "stages").glob("*.png"):
