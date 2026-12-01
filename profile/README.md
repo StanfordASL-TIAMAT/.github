@@ -4,10 +4,6 @@ Paper projects for **RSS 2027**. Every project starts from the same templates, s
 paper has the same layout, the same automatic RSS rule checks, and the same review steps
 with Rosario and Yousef.
 
-**EMBER Center members:** the same process, set up for the EMBER org, is in the
-[EMBER guide](https://github.com/ember-center-berkeley/rss-project-template#start-here-paste-this-prompt-into-your-coding-agent)
-(visible to EMBER members).
-
 ## Start here: paste this prompt into your coding agent
 
 This is the only setup step. **Copy the text in the box below** (hover over the box and
