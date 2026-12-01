@@ -48,6 +48,9 @@ SINGLE_REVIEWER = {   # orgs where Rosario reviews and there is no advisor team
     ],
 }
 
+# The source's own rss-project-template README gets the same guide (no substitutions).
+SOURCE_CFG = {"reviewers": "Rosario & Yousef", "subs": [], "guide_subs": []}
+
 TARGETS = {
     "ember-center-berkeley": SINGLE_REVIEWER,
     "UW-Lab": SINGLE_REVIEWER,
@@ -103,6 +106,38 @@ def guide(target, cfg, work):
     return g
 
 
+def write_readme(repo, g, work):
+    """README = the guide (its START HERE heading is the title), then the Extra Info dropdown."""
+    readme = (repo / "README.md").read_text()
+    body = readme[readme.index("<details>\n<summary><b>Extra Info</b></summary>"):]
+    (repo / "README.md").write_text(g.replace("## :rotating_light:", "# :rotating_light:", 1) + body)
+    gd = repo / "docs" / "guide"
+    shutil.copytree(work / "flow", gd / "flow", dirs_exist_ok=True)
+    (gd / "stages").mkdir(parents=True, exist_ok=True)
+    for png in (HERE / "profile" / "stages").glob("*.png"):
+        shutil.copy2(png, gd / "stages" / png.name)
+
+
+def source_readme(apply):
+    """Give the source org's rss-project-template README the same guide as the copies."""
+    work = Path(tempfile.mkdtemp(prefix="mirror-src-"))
+    try:
+        repo = work / "src"
+        run(["git", "clone", "-q", f"https://github.com/{SOURCE_ORG}/rss-project-template.git", str(repo)])
+        write_readme(repo, guide(SOURCE_ORG, SOURCE_CFG, work), work)
+        run(["git", "add", "-A"], cwd=repo)
+        stat = run(["git", "diff", "--cached", "--shortstat"], cwd=repo).stdout.strip()
+        if not stat:
+            return "README guide already current"
+        if not apply:
+            return f"would update README guide: {stat}"
+        run(["git", "commit", "-qm", "README: the process guide (flow chart and stages, from the org page)"], cwd=repo)
+        run(["git", "push", "-q", "origin", "HEAD"], cwd=repo)
+        return f"updated README guide: {stat}"
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def mirror_one(target, cfg, name, work, apply):
     src, dst = work / f"src-{name}", work / f"dst-{name}"
     run(["git", "clone", "-q", "--depth", "1", f"https://github.com/{SOURCE_ORG}/{name}.git", str(src)])
@@ -139,14 +174,7 @@ def mirror_one(target, cfg, name, work, apply):
     if name == "rss-project-template":
         g = guide(target, cfg, work)
         readme = (dst / "README.md").read_text()
-        # the guide (its START HERE heading is the title), then the Extra Info dropdown
-        body = readme[readme.index("<details>\n<summary><b>Extra Info</b></summary>"):]
-        (dst / "README.md").write_text(g.replace("## :rotating_light:", "# :rotating_light:", 1) + body)
-        gd = dst / "docs" / "guide"
-        shutil.copytree(work / "flow", gd / "flow", dirs_exist_ok=True)
-        for png in (HERE / "profile" / "stages").glob("*.png"):
-            (gd / "stages").mkdir(parents=True, exist_ok=True)
-            shutil.copy2(png, gd / "stages" / png.name)
+        write_readme(dst, g, work)
     run(["git", "add", "-A"], cwd=dst)
     leaks = [l for l in run(["git", "grep", "-n", "-I", "--cached", "-E", "TIAMAT|Stanford|Yousef|advising"],
                             cwd=dst, check=False).stdout.splitlines()]
@@ -177,6 +205,8 @@ def main():
     a = ap.parse_args()
     global KEEP
     KEEP = a.keep
+    # first the source README, so the copies are built from the current source
+    print(f"{SOURCE_ORG}/rss-project-template: {source_readme(a.apply)}", flush=True)
     for target, cfg in TARGETS.items():
         if a.only and target != a.only:
             continue
