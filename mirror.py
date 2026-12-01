@@ -32,22 +32,25 @@ TEMPLATES = ("rss-paper-template", "rss-project-template", "rss-code-template")
 
 # Per-target settings. Each (file, old, new) must match in the source, so a template
 # edit that breaks a substitution stops the mirror instead of leaking TIAMAT text.
+SINGLE_REVIEWER = {   # orgs where Rosario reviews and there is no advisor team
+    "reviewers": "Rosario",
+    "subs": [
+        ("rss-project-template", "tools/new-project.sh",
+         "ADVISOR_TEAM=${ADVISOR_TEAM:-advising}", "ADVISOR_TEAM=${ADVISOR_TEAM:-}"),
+        ("rss-project-template", "SETUP.md",
+         "3. **GitHub access**: nothing to do. `new-project.sh` gave the `advising` team Maintain on\n"
+         "   both repos (if it printed a warning instead, tell the advisor).",
+         "3. **GitHub access**: nothing to do. Every member of the org can already open both repos."),
+    ],
+    "guide_subs": [
+        ("Rosario's or Yousef's OK", "Rosario's OK"),
+        ("Rosario and Yousef", "Rosario"),
+    ],
+}
+
 TARGETS = {
-    "ember-center-berkeley": {
-        "reviewers": "Rosario",
-        "subs": [
-            ("rss-project-template", "tools/new-project.sh",
-             "ADVISOR_TEAM=${ADVISOR_TEAM:-advising}", "ADVISOR_TEAM=${ADVISOR_TEAM:-}"),
-            ("rss-project-template", "SETUP.md",
-             "3. **GitHub access**: nothing to do. `new-project.sh` gave the `advising` team Maintain on\n"
-             "   both repos (if it printed a warning instead, tell the advisor).",
-             "3. **GitHub access**: nothing to do. Every member of the org can already open both repos."),
-        ],
-        "guide_subs": [
-            ("Rosario's or Yousef's OK", "Rosario's OK"),
-            ("Rosario and Yousef", "Rosario"),
-        ],
-    },
+    "ember-center-berkeley": SINGLE_REVIEWER,
+    "UW-Lab": SINGLE_REVIEWER,
 }
 
 KEEP = None   # --keep DIR: save the dry-run trees for inspection
