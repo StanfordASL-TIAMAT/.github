@@ -40,7 +40,7 @@ your Overleaf git token into git's prompt once, and does everything else.
 Setting up without an agent? The manual steps are in the [rss-project-template](https://github.com/StanfordASL-TIAMAT/rss-project-template) README.
 Skip them if the agent did the setup.
 
-## The process
+## The RSS Paper Writing Process
 
 <p align="center">
 <a href="#0-setup-once-about-15-minutes"><img src="flow/0-setup.svg" alt="Setup: join the org, paste the prompt into your agent, create and share the Overleaf project" width="760"></a><br>
