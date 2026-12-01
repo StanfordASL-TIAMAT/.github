@@ -9,7 +9,7 @@ rss-code-template) this:
      substitutions (org name, reviewers, advisor team),
   3. for rss-project-template, builds the README from this repo's org-page guide
      (quick start, flow chart, stage screenshots) followed by the project README,
-  4. commits "Mirror <source>@<sha>" and pushes (a normal push, never forced).
+  4. commits "update to template" and pushes (a normal push, never forced).
 Edit the templates in StanfordASL-TIAMAT only: the next mirror overwrites edits made
 in a target org. Dry run by default; --apply pushes.
 
@@ -158,9 +158,10 @@ def mirror_one(target, cfg, name, work, apply):
         return f"would {'update' if exists else 'create (private template)'}: {stat}"
     if not exists:
         run(["gh", "repo", "create", full, "--private",
-             "--description", f"RSS 2027 {name.split('-')[1]} template (mirrored from {SOURCE_ORG})"])
+             "--description", f"RSS 2027 {name.split('-')[1]} template"])
         run(["gh", "repo", "edit", full, "--template"])
-    run(["git", "commit", "-qm", f"Mirror {SOURCE_ORG}/{name}@{sha}"], cwd=dst)
+    # The target's history doesn't name the source org: one plain message per update.
+    run(["git", "commit", "-qm", "update to template"], cwd=dst)
     run(["git", "push", "-q", "-u", "origin", "HEAD:main"], cwd=dst)
     return f"{'created' if not exists else 'updated'}: {stat}"
 
